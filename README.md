@@ -1,33 +1,44 @@
-# Soap
+# Rinse
 
-A profanity detector for random strings
+A fast profanity detector for random strings.
 
-# Installation
+Rinse makes sure that random identifiers, such as the ones of short URLs, do
+not accidentally contain offensive words, also when spelled with look-alike
+digits (`sh1t`, `4ss`). It is a maintained fork of
+[soap](https://github.com/hundredwatt/soap), extracted from a URL shortener.
 
-`gem install soap`
+## Installation
 
-# Quick Start
+Install the gem and add to the application's Gemfile by executing:
 
-`> Soap.detect_profanity SecureRandom.base64(10000) # => likely returns 'true'`
+    $ bundle add rinse
 
-# Purpose
+If bundler is not being used to manage dependencies, install the gem by executing:
 
-Soap was extracted from a url shortener where it ensured that the
-random identifiers created for use in short urls did not accidentally contain 
-any offensive words
+    $ gem install rinse
 
-# Contributing to Soap
- 
-* Check out the latest master to make sure the feature hasn't been implemented or the bug hasn't been fixed yet
-* Check out the issue tracker to make sure someone already hasn't requested it and/or contributed it
-* Fork the project
-* Start a feature/bugfix branch
-* Commit and push until you are happy with your contribution
-* Make sure to add tests for it. This is important so I don't break it in a future version unintentionally.
-* Please try not to mess with the Rakefile, version, or history. If you want to have your own version, or is otherwise necessary, that is fine, but please isolate to its own commit so I can cherry-pick around it.
+## Usage
 
-# Copyright
+```ruby
+require 'rinse'
 
-Copyright (c) 2014 Jason Nochlin. See LICENSE.txt for
-further details.
+Rinse.detect_profanity('x9fUcKq') # => true
+Rinse.detect_profanity('plain')   # => false
+```
 
+## Development
+
+After checking out the repo, run `bin/setup` to install dependencies. Then, run
+`bundle exec rake` to run the specs and RuboCop. You can also run `bin/console`
+for an interactive prompt that will allow you to experiment.
+
+## Release
+
+Update the version number in `lib/rinse/version.rb` and `CHANGELOG.md`, then
+push a `v` tag (e.g. `v1.0.0`). The `gem-push` workflow publishes the gem to
+GitHub Packages and to RubyGems.org, through RubyGems.org trusted publishing.
+
+## License
+
+The gem is available as open source under the terms of the
+[MIT License](https://opensource.org/licenses/MIT).
