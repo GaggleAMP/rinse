@@ -29,7 +29,7 @@ Rinse.profane?('plain')   # => false
 `Rinse.detect_profanity` is an alias of `Rinse.profane?`, so code written for
 soap only needs `Soap` renamed to `Rinse`.
 
-The words are in `lib/rinse/words.txt`, and the look-alike characters in
+The words are in `data/rinse/words.txt`, and the look-alike characters in
 `Rinse::LOOK_ALIKES`.
 
 ## Performance

@@ -12,7 +12,7 @@ module Rinse
   }.freeze
 
   # The words to detect, lowercase.
-  WORDS = File.readlines(File.expand_path('rinse/words.txt', __dir__), chomp: true)
+  WORDS = File.readlines(File.expand_path('../data/rinse/words.txt', __dir__), chomp: true)
               .reject(&:empty?).uniq.map(&:freeze).freeze
 
   class << self
