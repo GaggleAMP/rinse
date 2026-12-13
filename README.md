@@ -22,15 +22,37 @@ If bundler is not being used to manage dependencies, install the gem by executin
 ```ruby
 require 'rinse'
 
-Rinse.detect_profanity('x9fUcKq') # => true
-Rinse.detect_profanity('plain')   # => false
+Rinse.profane?('x9fUcKq') # => true
+Rinse.profane?('plain')   # => false
 ```
+
+`Rinse.detect_profanity` is an alias of `Rinse.profane?`, so code written for
+soap only needs `Soap` renamed to `Rinse`.
+
+The words are in `lib/rinse/words.txt`, and the look-alike characters in
+`Rinse::LOOK_ALIKES`.
+
+## Performance
+
+Rinse detects exactly the same strings as soap 1.0.2, with a smaller pattern:
+words that contain another word are dropped, and the rest share their common
+prefixes. Matching ASCII strings allocates no objects. Compared with soap
+(`benchmark/profane.rb`, Ruby 4.0):
+
+| | soap 1.0.2 | rinse |
+|---|---|---|
+| 200,000 strings of 6 characters | 2.44 s | 0.31 s |
+| 2,000 strings of 1,000 characters | 1.31 s | 0.21 s |
+| Objects allocated per call | 2 | 0 |
 
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run
 `bundle exec rake` to run the specs and RuboCop. You can also run `bin/console`
 for an interactive prompt that will allow you to experiment.
+
+To compare with soap, run `gem install soap -v 1.0.2` and
+`ruby -Ilib benchmark/profane.rb`.
 
 ## Release
 
